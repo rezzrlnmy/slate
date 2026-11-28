@@ -1,0 +1,25 @@
+[package]
+name = "slate"
+version = "0.1.0"
+edition = "2021"
+authors = ["rezzylrn <rezzstck@gmail.com>"]
+description = "Ultra-lightweight native multitasking text editor written in Rust"
+license = "MIT"
+repository = "https://github.com/rezzrlnmy/slate"
+
+[dependencies]
+eframe = { version = "0.31", default-features = false, features = ["default_fonts", "glow"] }
+egui = "0.31"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+arboard = "3.7"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+eframe = { version = "0.31", default-features = false, features = ["wayland", "x11"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"
