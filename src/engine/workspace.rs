@@ -79,10 +79,11 @@ impl Workspace {
     }
 
     pub fn toggle_dir(&mut self, path: &Path) {
-        if self.expanded_dirs.contains(path) {
-            self.expanded_dirs.remove(path);
+        let key = fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf());
+        if self.expanded_dirs.contains(&key) {
+            self.expanded_dirs.remove(&key);
         } else {
-            self.expanded_dirs.insert(path.to_path_buf());
+            self.expanded_dirs.insert(key);
         }
         self.rebuild_tree();
     }
